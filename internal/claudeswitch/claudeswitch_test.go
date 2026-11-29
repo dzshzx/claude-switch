@@ -966,3 +966,10 @@ func TestSwitchWithoutClaudeDirectory(t *testing.T) {
 		t.Error("续期锁没放掉")
 	}
 }
+
+func TestStatusWithoutEmailAddress(t *testing.T) {
+	t.Parallel()
+	e := setup(t)
+	e.login("uuid-a", "", "a-refresh")
+	contains(t, e.ok(), "当前账号：claude，已登录（没有邮箱记录）")
+}

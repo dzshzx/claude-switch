@@ -250,7 +250,7 @@ func who(config *object) string {
 	}
 	email := str(oauthField(config, "emailAddress"))
 	if email == "" {
-		return "登录为 （没有邮箱记录）"
+		return "已登录（没有邮箱记录）"
 	}
 	return "登录为 " + email
 }

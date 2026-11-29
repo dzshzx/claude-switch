@@ -1,10 +1,7 @@
-# claude-switch 项目约定
+# claude-switch 开发指南
 
-公开仓：提交说明、文档、注释与测试数据按公开可见来写，不写本机路径、私有域名、主机名、真实邮箱或令牌。测试只用假数据；推送前的 gitleaks 扫描命中测试位置的假值时，按值登记在仓根 `.gitleaks-test-values.toml`。
+本仓为公开仓库（默认分支 `master`）：提交说明、文档、注释与测试只能使用模拟数据，不得出现本机路径、私有域名、主机名、真实邮箱或令牌。gitleaks 扫描命中测试假值时，按值登记到 `.gitleaks-test-values.toml`。
 
-- 门禁：`bash scripts/check.sh`。`scripts/gatelib.sh`、`scripts/format.sh` 是多个仓共用的同一份（由 `gate-sync` 写入），不在本仓单独改；本仓启用哪些格式工具写在 `scripts/format.conf`。
-- 改到一半只跑测试：`go test -count=1 ./...`。
-- 兼容：有程序读 `--json` 的字段、退出码、标准错误的 `claude-switch: ` 前缀与「还有 Claude Code 进程在跑」「没有叫」两句，以及 `~/.local/state/claude-switch/` 里各文件的格式（已有的存档换新版本后要直接能用）。改动只能向后兼容；`TestJSONFieldNames` 固定字段名。
-- `account` 是导出的 Go 包，别的程序按它认账号；改它的导出接口要向后兼容。
-- 程序只用标准库；要加第三方依赖先登记 `go-deps-allowlist.txt`。
-- 默认分支 `master`。
+- **合入前检查**：`bash scripts/check.sh`；开发期间单独跑测试用 `go test -count=1 ./...`。`scripts/gatelib.sh` 与 `scripts/format.sh` 由 `gate-sync` 统一分发，不在本仓单独修改；启用的格式化工具配置在 `scripts/format.conf`。
+- **向后兼容**：导出包 `account`、`--json` 输出字段（由 `TestJSONFieldNames` 测试锁定）、退出码、标准错误前缀 `claude-switch: ` 及「还有 Claude Code 进程在跑」「没有叫」两句提示，以及 `~/.local/state/claude-switch/` 的存档格式均须保持向后兼容。
+- **依赖**：仅使用 Go 标准库；新增第三方依赖前须先登记到 `go-deps-allowlist.txt`。
